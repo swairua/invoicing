@@ -79,11 +79,11 @@ export default function PublicProducts() {
       ]} />
 
       {/* Hero */}
-      <section className="py-8 sm:py-10 relative overflow-hidden">
+      <section className="py-6 sm:py-7 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent -z-10" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-gray-900 tracking-tight mb-4">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-2">
               Our{' '}
               <span className="bg-gradient-to-r from-primary via-indigo-600 to-pink-500 bg-clip-text text-transparent">
                 Products
@@ -92,7 +92,7 @@ export default function PublicProducts() {
             <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
               Laboratory and imaging products grouped under your departments.
             </p>
-            <Badge className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/80 backdrop-blur-sm border border-white/60 px-4 py-2 shadow-sm">
+            <Badge className="mt-3 inline-flex items-center gap-2 rounded-full bg-white/80 backdrop-blur-sm border border-white/60 px-4 py-2 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-primary" />
               {categories.length} departments · {variants.length} items
             </Badge>
@@ -101,7 +101,7 @@ export default function PublicProducts() {
       </section>
 
       {/* Search */}
-      <section className="py-5 bg-white border-b border-gray-100">
+      <section className="py-4 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative max-w-lg mx-auto">
             <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
@@ -116,7 +116,7 @@ export default function PublicProducts() {
       </section>
 
       {/* Products grouped under Laboratory / Imaging */}
-      <section className="py-8 sm:py-10">
+      <section className="py-6 sm:py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {loading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -125,7 +125,7 @@ export default function PublicProducts() {
               ))}
             </div>
           ) : (
-            <div className="space-y-10">
+            <div className="space-y-8">
               {categories
                 .filter((cat: WebCategoryForPublic) =>
                   filteredByCategory.get(String(cat.id))?.length
@@ -181,7 +181,7 @@ export default function PublicProducts() {
         </div>
       </section>
 
-      <div className="text-center mt-12 sm:mt-16 mb-12 sm:mb-20">
+      <div className="text-center mt-8 sm:mt-10 mb-8 sm:mb-12">
         <Button
           asChild
           variant="outline"
@@ -202,9 +202,9 @@ function ProductItem({ variant }: { variant: WebVariantForPublic }) {
   return (
     <Link
       to={`/products/${variant.slug}`}
-      className="group flex flex-col justify-between rounded-2xl border border-gray-200 p-6 bg-white shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-primary/60 hover:shadow-[0_0_0_1px_hsl(var(--primary)/0.5),0_0_28px_hsl(var(--primary)/0.25)] focus-visible:outline-none focus-visible:border-primary/60 focus-visible:shadow-[0_0_0_1px_hsl(var(--primary)/0.5),0_0_28px_hsl(var(--primary)/0.25)]"
+      className="group flex flex-col justify-between rounded-2xl border border-gray-200 p-4 bg-white shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-primary/60 hover:shadow-[0_0_0_1px_hsl(var(--primary)/0.5),0_0_28px_hsl(var(--primary)/0.25)] focus-visible:outline-none focus-visible:border-primary/60 focus-visible:shadow-[0_0_0_1px_hsl(var(--primary)/0.5),0_0_28px_hsl(var(--primary)/0.25)]"
     >
-      <div className="h-32 flex items-center justify-center bg-gray-50 rounded-2xl mb-4 overflow-hidden">
+      <div className="h-24 flex items-center justify-center bg-gray-50 rounded-2xl mb-3 overflow-hidden">
         {variant.image_path ? (
           <img
             src={variant.image_path}
@@ -230,7 +230,7 @@ function ProductItem({ variant }: { variant: WebVariantForPublic }) {
           </p>
         )}
       </div>
-      <div className="mt-4 flex items-center justify-between text-xs font-medium">
+      <div className="mt-3 flex items-center justify-between text-xs font-medium">
         <span className="text-primary font-bold">Open product</span>
         <ChevronRight size={16} className="text-gray-300 group-hover:text-primary group-hover:translate-x-1 transition-all duration-300" />
       </div>
