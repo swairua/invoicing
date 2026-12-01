@@ -79,10 +79,10 @@ export default function PublicProducts() {
       ]} />
 
       {/* Hero */}
-      <section className="py-12 sm:py-16 relative overflow-hidden">
+      <section className="py-8 sm:py-10 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent -z-10" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
+          <div className="text-center">
             <h1 className="text-4xl sm:text-5xl font-extrabold text-gray-900 tracking-tight mb-4">
               Our{' '}
               <span className="bg-gradient-to-r from-primary via-indigo-600 to-pink-500 bg-clip-text text-transparent">
@@ -92,7 +92,7 @@ export default function PublicProducts() {
             <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
               Laboratory and imaging products grouped under your departments.
             </p>
-            <Badge className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/80 backdrop-blur-sm border border-white/60 px-4 py-2 shadow-sm">
+            <Badge className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/80 backdrop-blur-sm border border-white/60 px-4 py-2 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-primary" />
               {categories.length} departments · {variants.length} items
             </Badge>
@@ -101,7 +101,7 @@ export default function PublicProducts() {
       </section>
 
       {/* Search */}
-      <section className="py-8 bg-white border-b border-gray-100">
+      <section className="py-5 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative max-w-lg mx-auto">
             <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
@@ -116,7 +116,7 @@ export default function PublicProducts() {
       </section>
 
       {/* Products grouped under Laboratory / Imaging */}
-      <section className="py-16 sm:py-20">
+      <section className="py-8 sm:py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {loading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -125,7 +125,7 @@ export default function PublicProducts() {
               ))}
             </div>
           ) : (
-            <div className="space-y-14">
+            <div className="space-y-10">
               {categories
                 .filter((cat: WebCategoryForPublic) =>
                   filteredByCategory.get(String(cat.id))?.length
@@ -134,7 +134,7 @@ export default function PublicProducts() {
                   const items = filteredByCategory.get(String(cat.id)) || [];
                   return (
                     <div key={cat.id}>
-                      <div className="flex items-center justify-between mb-6">
+                      <div className="flex items-center justify-between mb-4">
                         <div>
                           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 flex items-center gap-3">
                             <span className="h-8 w-1.5 rounded-full bg-primary" aria-hidden="true" />
