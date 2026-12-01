@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, ChevronRight } from 'lucide-react';
+import { Search, ChevronRight, Package } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -80,7 +80,7 @@ export default function PublicProducts() {
 
       {/* Hero */}
       <section className="py-12 sm:py-16 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-500/20 -z-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent -z-10" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h1 className="text-4xl sm:text-5xl font-extrabold text-gray-900 tracking-tight mb-4">
@@ -93,8 +93,8 @@ export default function PublicProducts() {
               Laboratory and imaging products grouped under your departments.
             </p>
             <Badge className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/80 backdrop-blur-sm border border-white/60 px-4 py-2 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              {categories.length} departments • {variants.length} items
+              <span className="w-2 h-2 rounded-full bg-primary" />
+              {categories.length} departments · {variants.length} items
             </Badge>
           </div>
         </div>
@@ -137,7 +137,7 @@ export default function PublicProducts() {
                       <div className="flex items-center justify-between mb-6">
                         <div>
                           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 flex items-center gap-3">
-                            <span className="text-3xl">{cat.icon}</span>
+                            <span className="h-8 w-1.5 rounded-full bg-primary" aria-hidden="true" />
                             {cat.name}
                           </h2>
                           {cat.description && (
@@ -148,9 +148,9 @@ export default function PublicProducts() {
                         </div>
                         <Link
                           to={`/products/${cat.slug}`}
-                          className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 bg-primary/50 text-primary font-semibold border border-primary/20 hover:bg-primary hover:text-white transition-all duration-300"
+                          className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 bg-white text-primary font-semibold border border-primary/30 hover:bg-primary hover:text-white hover:shadow-[0_0_18px_hsl(var(--primary)/0.4)] transition-all duration-300"
                         >
-                          View department →
+                          View department
                         </Link>
                       </div>
 
@@ -202,18 +202,18 @@ function ProductItem({ variant }: { variant: WebVariantForPublic }) {
   return (
     <Link
       to={`/products/${variant.slug}`}
-      className="group flex flex-col justify-between rounded-3xl border border-gray-100 p-6 hover:border-primary/30 hover:shadow-xl transition-all duration-300 bg-white/80 backdrop-blur-sm"
+      className="group flex flex-col justify-between rounded-2xl border border-gray-200 p-6 bg-white shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-primary/60 hover:shadow-[0_0_0_1px_hsl(var(--primary)/0.5),0_0_28px_hsl(var(--primary)/0.25)] focus-visible:outline-none focus-visible:border-primary/60 focus-visible:shadow-[0_0_0_1px_hsl(var(--primary)/0.5),0_0_28px_hsl(var(--primary)/0.25)]"
     >
       <div className="h-32 flex items-center justify-center bg-gray-50 rounded-2xl mb-4 overflow-hidden">
         {variant.image_path ? (
           <img
             src={variant.image_path}
             alt={variant.name}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            className="w-full h-full object-cover"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-gray-400 text-4xl">
-            📦
+          <div className="w-full h-full flex items-center justify-center text-gray-300">
+            <Package size={44} strokeWidth={1.5} />
           </div>
         )}
       </div>
@@ -231,7 +231,7 @@ function ProductItem({ variant }: { variant: WebVariantForPublic }) {
         )}
       </div>
       <div className="mt-4 flex items-center justify-between text-xs font-medium">
-        <span className="text-primary font-bold">Open product →</span>
+        <span className="text-primary font-bold">Open product</span>
         <ChevronRight size={16} className="text-gray-300 group-hover:text-primary group-hover:translate-x-1 transition-all duration-300" />
       </div>
     </Link>
