@@ -12,7 +12,7 @@ import { generateContactPageSchema, useBreadcrumbSchema } from '@/utils/seoHelpe
 import { useWebCategories } from '@/hooks/useWebCategories';
 import { useCompanyConfig } from '@/hooks/useCompanyConfig';
 import emailjs from 'emailjs-com';
-import { Mail, MessageCircle } from 'lucide-react';
+import { Mail, MessageCircle, MapPin, Phone, Globe, Clock } from 'lucide-react';
 
 export default function Contact() {
   const { categories } = useWebCategories();
@@ -165,56 +165,61 @@ ${formData.message}
     }
   };
 
+  const addressLine = [companyConfig.city, companyConfig.state, companyConfig.postal_code, companyConfig.country].filter(Boolean).join(', ');
+
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-primary/30 selection:text-primary">
       <PublicHeader currentPage="contact" />
 
-      {/* Breadcrumb */}
       <BreadcrumbNav items={[{ label: 'Contact Us', href: '/contact' }]} />
 
-      {/* Page Hero */}
-      <section className="bg-gradient-to-r from-maroon to-neutral-700 text-white py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4">Contact Us</h1>
-          <p className="text-base sm:text-lg md:text-xl text-white/90">Get in touch with our team for inquiries and support</p>
+      <section className="relative overflow-hidden py-8 sm:py-10">
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent -z-10" />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-2">
+            Contact{' '}
+            <span className="bg-gradient-to-r from-primary via-indigo-600 to-pink-500 bg-clip-text text-transparent">
+              Us
+            </span>
+          </h1>
+          <p className="text-base sm:text-lg text-gray-600">
+            Get in touch with our team for inquiries and support
+          </p>
         </div>
       </section>
 
-      {/* Contact Form Section */}
-      <section className="py-12 sm:py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-            {/* Form */}
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">Send us a Message</h2>
+      <section className="pb-8 sm:pb-12">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+            <div className="lg:col-span-3 bg-white rounded-3xl border border-gray-200 shadow-sm p-6 sm:p-8">
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-5">Send us a message</h2>
 
-              {/* Contact Method Toggle */}
               <fieldset className="mb-6">
                 <legend className="sr-only">Choose contact method</legend>
-                <div className="flex gap-2 sm:gap-3">
+                <div className="inline-flex w-full p-1 rounded-2xl bg-gray-100" role="group">
                   <button
+                    type="button"
                     onClick={() => setContactMethod('email')}
-                    role="option"
-                    aria-selected={contactMethod === 'email'}
+                    aria-pressed={contactMethod === 'email'}
                     aria-label="Send message via email"
-                    className={`flex-1 py-3 px-3 sm:px-4 rounded-lg font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition-colors min-h-[44px] sm:min-h-auto active:scale-95 ${
+                    className={`flex-1 py-2.5 px-3 rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition-all duration-300 min-h-[44px] ${
                       contactMethod === 'email'
-                        ? 'bg-primary text-white'
-                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                        ? 'bg-white text-primary shadow-sm'
+                        : 'text-gray-600 hover:text-gray-900'
                     }`}
                   >
                     <Mail size={18} />
                     <span>Email</span>
                   </button>
                   <button
+                    type="button"
                     onClick={() => setContactMethod('whatsapp')}
-                    role="option"
-                    aria-selected={contactMethod === 'whatsapp'}
+                    aria-pressed={contactMethod === 'whatsapp'}
                     aria-label="Send message via WhatsApp"
-                    className={`flex-1 py-3 px-3 sm:px-4 rounded-lg font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition-colors min-h-[44px] sm:min-h-auto active:scale-95 ${
+                    className={`flex-1 py-2.5 px-3 rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition-all duration-300 min-h-[44px] ${
                       contactMethod === 'whatsapp'
-                        ? 'bg-green-600 text-white'
-                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                        ? 'bg-white text-green-700 shadow-sm'
+                        : 'text-gray-600 hover:text-gray-900'
                     }`}
                   >
                     <MessageCircle size={18} />
@@ -223,78 +228,80 @@ ${formData.message}
                 </div>
               </fieldset>
 
-              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-                <div>
-                  <Label htmlFor="name" className="text-gray-700 mb-2 block text-sm sm:text-base">Full Name *</Label>
-                  <Input
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    className="mt-1 min-h-[44px] text-base"
-                    placeholder="Your full name"
-                    autoComplete="name"
-                  />
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <Label htmlFor="name" className="text-gray-700 mb-2 block text-sm">Full Name *</Label>
+                    <Input
+                      id="name"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      required
+                      className="min-h-[44px] text-base rounded-xl border-gray-200 focus:border-primary"
+                      placeholder="Your full name"
+                      autoComplete="name"
+                    />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="email" className="text-gray-700 mb-2 block text-sm">Email Address *</Label>
+                    <Input
+                      id="email"
+                      name="email"
+                      type="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                      className="min-h-[44px] text-base rounded-xl border-gray-200 focus:border-primary"
+                      placeholder="your.email@example.com"
+                      autoComplete="email"
+                    />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="phone" className="text-gray-700 mb-2 block text-sm">Phone Number</Label>
+                    <Input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      className="min-h-[44px] text-base rounded-xl border-gray-200 focus:border-primary"
+                      placeholder="+254 XXX XXX XXX"
+                      autoComplete="tel"
+                    />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="company" className="text-gray-700 mb-2 block text-sm">Company/Institution</Label>
+                    <Input
+                      id="company"
+                      name="company"
+                      value={formData.company}
+                      onChange={handleChange}
+                      className="min-h-[44px] text-base rounded-xl border-gray-200 focus:border-primary"
+                      placeholder="Your organization name"
+                      autoComplete="organization"
+                    />
+                  </div>
                 </div>
 
                 <div>
-                  <Label htmlFor="email" className="text-gray-700 mb-2 block text-sm sm:text-base">Email Address *</Label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    className="mt-1 min-h-[44px] text-base"
-                    placeholder="your.email@example.com"
-                    autoComplete="email"
-                  />
-                </div>
-
-                <div>
-                  <Label htmlFor="phone" className="text-gray-700 mb-2 block text-sm sm:text-base">Phone Number</Label>
-                  <Input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    className="mt-1 min-h-[44px] text-base"
-                    placeholder="+254 XXX XXX XXX"
-                    autoComplete="tel"
-                  />
-                </div>
-
-                <div>
-                  <Label htmlFor="company" className="text-gray-700 mb-2 block text-sm sm:text-base">Company/Institution</Label>
-                  <Input
-                    id="company"
-                    name="company"
-                    value={formData.company}
-                    onChange={handleChange}
-                    className="mt-1 min-h-[44px] text-base"
-                    placeholder="Your organization name"
-                    autoComplete="organization"
-                  />
-                </div>
-
-                <div>
-                  <Label htmlFor="subject" className="text-gray-700 mb-2 block text-sm sm:text-base">Subject *</Label>
+                  <Label htmlFor="subject" className="text-gray-700 mb-2 block text-sm">Subject *</Label>
                   <Input
                     id="subject"
                     name="subject"
                     value={formData.subject}
                     onChange={handleChange}
                     required
-                    className="mt-1 min-h-[44px] text-base"
+                    className="min-h-[44px] text-base rounded-xl border-gray-200 focus:border-primary"
                     placeholder="What is this about?"
                   />
                 </div>
 
                 <div>
-                  <Label htmlFor="message" className="text-gray-700 mb-2 block text-sm sm:text-base">Message *</Label>
+                  <Label htmlFor="message" className="text-gray-700 mb-2 block text-sm">Message *</Label>
                   <textarea
                     id="message"
                     name="message"
@@ -302,7 +309,7 @@ ${formData.message}
                     onChange={handleChange}
                     required
                     rows={5}
-                    className="w-full px-3 py-2 sm:py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary mt-1 text-base min-h-[120px]"
+                    className="w-full px-3 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary text-base min-h-[120px]"
                     placeholder="Please provide details about your inquiry..."
                   />
                 </div>
@@ -310,10 +317,10 @@ ${formData.message}
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className={`w-full text-white font-semibold flex items-center justify-center gap-2 min-h-[44px] text-base sm:text-lg ${
+                  className={`w-full text-white font-semibold flex items-center justify-center gap-2 min-h-[48px] text-base rounded-xl shadow-sm transition-all duration-300 ${
                     contactMethod === 'email'
-                      ? 'bg-primary hover:bg-primary/90'
-                      : 'bg-green-600 hover:bg-green-700'
+                      ? 'bg-primary hover:bg-primary/90 hover:shadow-[0_0_20px_hsl(var(--primary)/0.35)]'
+                      : 'bg-green-600 hover:bg-green-700 hover:shadow-[0_0_20px_rgba(22,163,74,0.35)]'
                   }`}
                   size="lg"
                 >
@@ -332,79 +339,77 @@ ${formData.message}
               </form>
             </div>
 
-            {/* Contact Info */}
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">Contact Information</h2>
-              <div className="space-y-6 sm:space-y-8">
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-3">{companyConfig.name}</h3>
-                  <div className="text-gray-600 space-y-2 text-sm">
-                    {companyConfig.address && <p>{companyConfig.address}</p>}
-                    {(companyConfig.city || companyConfig.state || companyConfig.postal_code || companyConfig.country) && (
-                      <p>{[companyConfig.city, companyConfig.state, companyConfig.postal_code, companyConfig.country].filter(Boolean).join(', ')}</p>
-                    )}
-                  </div>
-                </div>
+            <div className="lg:col-span-2 space-y-4">
+              <div className="rounded-3xl bg-gradient-to-br from-primary to-indigo-600 text-white p-6 sm:p-7 shadow-lg">
+                <h2 className="text-xl font-bold mb-4">{companyConfig.name}</h2>
+                <ul className="space-y-4 text-sm">
+                  {(companyConfig.address || addressLine) && (
+                    <li className="flex gap-3">
+                      <MapPin size={18} className="flex-shrink-0 mt-0.5 text-white/80" />
+                      <span className="text-white/90">
+                        {companyConfig.address && <span className="block">{companyConfig.address}</span>}
+                        {addressLine && <span className="block">{addressLine}</span>}
+                      </span>
+                    </li>
+                  )}
+                  {companyConfig.phone && (
+                    <li className="flex gap-3">
+                      <Phone size={18} className="flex-shrink-0 mt-0.5 text-white/80" />
+                      <a href={`tel:${companyConfig.phone}`} className="text-white hover:underline">{companyConfig.phone}</a>
+                    </li>
+                  )}
+                  {companyConfig.email && (
+                    <li className="flex gap-3">
+                      <Mail size={18} className="flex-shrink-0 mt-0.5 text-white/80" />
+                      <a href={`mailto:${companyConfig.email}`} className="text-white hover:underline break-all">{companyConfig.email}</a>
+                    </li>
+                  )}
+                  {companyConfig.website && (
+                    <li className="flex gap-3">
+                      <Globe size={18} className="flex-shrink-0 mt-0.5 text-white/80" />
+                      <a
+                        href={companyConfig.website.startsWith('http') ? companyConfig.website : `https://${companyConfig.website}`}
+                        className="text-white hover:underline break-all"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {companyConfig.website}
+                      </a>
+                    </li>
+                  )}
+                </ul>
+              </div>
 
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-3">Contact Details</h3>
-                  <div className="space-y-3">
-                    {companyConfig.phone && (
-                      <p className="text-gray-600">
-                        <span className="font-semibold">Phone: </span>
-                        <a href={`tel:${companyConfig.phone}`} className="text-primary hover:underline">{companyConfig.phone}</a>
-                      </p>
-                    )}
-                    {companyConfig.email && (
-                      <p className="text-gray-600">
-                        <span className="font-semibold">Email: </span>
-                        <a href={`mailto:${companyConfig.email}`} className="text-primary hover:underline">{companyConfig.email}</a>
-                      </p>
-                    )}
-                    {companyConfig.website && (
-                      <p className="text-gray-600">
-                        <span className="font-semibold">Website: </span>
-                        <a href={companyConfig.website.startsWith('http') ? companyConfig.website : `https://${companyConfig.website}`} className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">
-                          {companyConfig.website}
-                        </a>
-                      </p>
-                    )}
-                  </div>
+              <div className="rounded-3xl bg-white border border-gray-200 shadow-sm p-6 sm:p-7">
+                <div className="flex items-center gap-2 mb-3">
+                  <Clock size={18} className="text-primary" />
+                  <h3 className="font-bold text-gray-900">Business Hours</h3>
                 </div>
-
-                <div className="bg-primary/10 border border-primary/20 rounded-lg p-6">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-3">Response Time</h3>
-                  <p className="text-gray-700">
-                    We typically respond to inquiries within 24 business hours. For urgent matters, please call us directly.
-                  </p>
-                </div>
-
-                <div className="bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/20 rounded-lg p-6">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-3">Business Hours</h3>
-                  <ul className="space-y-2 text-gray-700">
-                    <li>Monday - Friday: 8:00 AM - 5:00 PM</li>
-                    <li>Saturday: Closed</li>
-                    <li>Sunday & Public Holidays: Closed</li>
-                  </ul>
-                </div>
+                <ul className="space-y-2 text-sm text-gray-600">
+                  <li className="flex justify-between"><span>Monday - Friday</span><span className="font-medium text-gray-900">8:00 AM - 5:00 PM</span></li>
+                  <li className="flex justify-between"><span>Saturday</span><span className="font-medium text-gray-900">Closed</span></li>
+                  <li className="flex justify-between"><span>Sunday & Public Holidays</span><span className="font-medium text-gray-900">Closed</span></li>
+                </ul>
+                <p className="mt-4 pt-4 border-t border-gray-100 text-sm text-gray-600">
+                  We typically respond within 24 business hours. For urgent matters, please call us directly.
+                </p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="bg-gray-50 py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">Need Our Catalog?</h2>
-          <p className="text-gray-600 mb-6 text-lg">
-            Download our complete product catalog or browse our offerings
-          </p>
-          <Link to="/products">
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-semibold">
-              View Our Products
+      <section className="pb-12 sm:pb-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl bg-white border border-gray-200 shadow-sm p-8 sm:p-10 text-center">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Need our catalog?</h2>
+            <p className="text-gray-600 mb-6">
+              Browse our complete range of laboratory and imaging products
+            </p>
+            <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-white font-semibold rounded-xl px-8">
+              <Link to="/products">View Our Products</Link>
             </Button>
-          </Link>
+          </div>
         </div>
       </section>
 

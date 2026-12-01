@@ -1,18 +1,18 @@
 import { Link } from 'react-router-dom';
-import { MapPin, ArrowRight, Sparkles, Wand2, Microscope, LayoutList, Play, ArrowUpRight, Tablet, Droplets, ShieldCheck, Users } from 'lucide-react';
-import { useWebCategories, WebCategoryForPublic } from '@/hooks/useWebCategories';
+import { MapPin, ArrowRight, Sparkles, Wand2, Microscope, LayoutList, Play, ArrowUpRight, ScanLine, Stethoscope, Droplets, ShieldCheck, Users } from 'lucide-react';
+import { useWebCategories } from '@/hooks/useWebCategories';
+import type { WebCategoryForPublic } from '@/services/webManagerService';
 import { useHeroSlides } from '@/hooks/useHeroSlides';
-import { HeroSlider } from '@/components/HeroSlider';
+import { HeroSlider, HeroLoader, HERO_HEIGHT_CLASS } from '@/components/HeroSlider';
 import { useCompanyConfig } from '@/hooks/useCompanyConfig';
 import { useSEO } from '@/hooks/useSEO';
 import { generateOrganizationSchema } from '@/utils/seoHelpers';
-import { PublicHeader } from '@/components/public/PublicHeader';
+import { PublicHeader } from '@/components/PublicHeader';
 import { PublicFooter } from '@/components/PublicFooter';
 import { Skeleton } from '@/components/ui/skeleton';
 
 /**
  * Public website landing at "/" - Laboratory & Imaging entry point.
- * Glassmorphism cards, modern touch-friendly design.
  */
 export default function PublicCategories() {
   const company = useCompanyConfig();
@@ -34,109 +34,110 @@ export default function PublicCategories() {
 
   const featureCards = [
     {
-      icon: <Sparkles className="w-7 h-7" />,
+      icon: <Sparkles className="w-6 h-6" />,
       title: 'Laboratory Supplies',
       desc: 'Reagents, consumables and diagnostics for modern labs.',
-      color: 'bg-blue-500/10 text-blue-600 border-blue-500/20',
+      color: 'bg-blue-50 text-blue-600',
       to: '/products',
     },
     {
-      icon: <LayoutList className="w-7 h-7" />,
+      icon: <LayoutList className="w-6 h-6" />,
       title: 'Imaging Equipment',
       desc: 'CT Scan, X-Ray, ultrasound and diagnostic imaging.',
-      color: 'bg-purple-500/10 text-purple-600 border-purple-500/20',
+      color: 'bg-purple-50 text-purple-600',
       to: '/products',
     },
     {
-      icon: <Microscope className="w-7 h-7" />,
+      icon: <Microscope className="w-6 h-6" />,
       title: 'Research Grade',
       desc: 'Precision instruments for research and academia.',
-      color: 'bg-green-500/10 text-green-600 border-green-500/20',
+      color: 'bg-green-50 text-green-600',
       to: '/products',
     },
     {
-      icon: <Wand2 className="w-7 h-7" />,
+      icon: <Wand2 className="w-6 h-6" />,
       title: 'Fast Delivery',
       desc: 'Reliable logistics across East Africa.',
-      color: 'bg-orange-500/10 text-orange-600 border-orange-500/20',
+      color: 'bg-orange-50 text-orange-600',
       to: '/contact',
     },
+  ];
+
+  const stats = [
+    { value: '30+', label: 'Years of Service' },
+    { value: '500+', label: 'Healthcare Partners' },
+    { value: '15000+', label: 'Products in Stock' },
   ];
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-primary/30 selection:text-primary">
       <PublicHeader currentPage="home" />
 
-      {/* Hero Section */}
-      {slidesLoading || slides.length === 0 ? (
+      {slidesLoading ? (
+        <Skeleton className={`w-full rounded-none ${HERO_HEIGHT_CLASS}`}>
+          <HeroLoader />
+        </Skeleton>
+      ) : slides.length === 0 ? (
         <StaticHero brand={brand} company={company} />
       ) : (
         <HeroSlider slides={slides} />
       )}
 
-      {/* Feature Strip */}
-      <section className="py-12 sm:py-16 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 -z-10" />
+      <section className="py-10 sm:py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-            {featureCards.map((card, i) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {featureCards.map((card) => (
               <Link
-                key={i}
+                key={card.title}
                 to={card.to}
-                className="group relative rounded-3xl p-8 sm:p-10 bg-white/80 backdrop-blur-xl border border-white/60 shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden"
+                className="group rounded-2xl p-6 bg-white border border-gray-200 shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-primary/60 hover:shadow-[0_0_0_1px_hsl(var(--primary)/0.5),0_0_28px_hsl(var(--primary)/0.25)]"
               >
-                <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 ${card.color} group-hover:scale-110 transition-transform duration-300`}>
+                <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 ${card.color}`}>
                   {card.icon}
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3 group-hover:text-primary transition-colors duration-300">
+                <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-primary transition-colors duration-300">
                   {card.title}
                 </h3>
-                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                <p className="text-sm text-gray-600 leading-relaxed">
                   {card.desc}
                 </p>
-                <div className="mt-6 flex items-center gap-2 text-primary font-semibold text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  Explore
-                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-300" />
-                </div>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Category cards - Laboratory & Imaging */}
-      <section className="py-16 sm:py-20 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-white/40 to-transparent -z-10" />
+      <section className="pb-12 sm:pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between mb-10 sm:mb-16">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-8">
             <div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-3">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-2">
                 Explore Our{' '}
                 <span className="bg-gradient-to-r from-primary via-indigo-600 to-pink-500 bg-clip-text text-transparent">
                   Departments
                 </span>
               </h2>
-              <p className="text-lg text-gray-600 max-w-xl">
+              <p className="text-base sm:text-lg text-gray-600 max-w-xl">
                 Laboratory and imaging products grouped under your departments.
               </p>
             </div>
             <Link
               to="/products"
-              className="inline-flex items-center gap-2 rounded-2xl px-6 py-3 bg-primary text-white font-semibold shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all duration-300 bg-gradient-to-r from-primary via-indigo-600 to-purple-600"
+              className="inline-flex items-center gap-2 self-start sm:self-auto rounded-xl px-5 py-3 bg-primary text-white font-semibold shadow-sm hover:shadow-[0_0_20px_hsl(var(--primary)/0.35)] transition-all duration-300"
             >
               View All Departments
               <ArrowUpRight size={18} />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {loading ? (
               <>
-                <Skeleton className="h-80 w-full rounded-3xl" />
-                <Skeleton className="h-80 w-full rounded-3xl" />
+                <Skeleton className="h-64 sm:h-80 w-full rounded-3xl" />
+                <Skeleton className="h-64 sm:h-80 w-full rounded-3xl" />
               </>
             ) : categories.length === 0 ? (
-              <div className="col-span-2 rounded-3xl p-16 text-center bg-white/60 backdrop-blur-sm border border-white/50 shadow-sm">
+              <div className="md:col-span-2 rounded-3xl p-16 text-center bg-white border border-gray-200 shadow-sm">
                 <MapPin className="w-12 h-12 mx-auto mb-4 opacity-30 text-gray-400" />
                 <p className="text-gray-500">No active departments yet.</p>
               </div>
@@ -149,29 +150,33 @@ export default function PublicCategories() {
         </div>
       </section>
 
-      <div className="py-16 sm:py-20 bg-white border-t border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-6">
-            Trusted Across East Africa
-          </h2>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto mb-10">
-            Supplying laboratory reagents, instrumentation and diagnostic equipment
-            to hospitals, universities, research and industrial clients.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4 sm:gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
-            <span className="text-2xl font-bold text-gray-700">30+</span>
-            <span className="text-2xl font-bold text-gray-700">500+</span>
-            <span className="text-2xl font-bold text-gray-700">15000+</span>
-            <span className="text-2xl font-bold text-gray-700">10+</span>
+      <section className="py-12 sm:py-16 bg-white border-t border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-3">
+              Trusted Across East Africa
+            </h2>
+            <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+              Supplying laboratory reagents, instrumentation and diagnostic equipment
+              to hospitals, universities, research and industrial clients.
+            </p>
           </div>
-          <div className="mt-10 flex justify-center gap-3 text-gray-400 text-xs tracking-widest">
-            <span>Hospitals</span>
-            <span>Clinics</span>
-            <span>Labs</span>
-            <span>Universities</span>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+            {stats.map((stat) => (
+              <div key={stat.label} className="rounded-2xl bg-slate-50 border border-gray-200 p-6 text-center">
+                <div className="text-4xl font-extrabold text-primary mb-1">{stat.value}</div>
+                <p className="text-sm font-medium text-gray-600">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-wrap justify-center gap-2 text-gray-500 text-xs font-semibold uppercase tracking-widest">
+            <span className="px-3 py-1.5 rounded-full bg-slate-100">Hospitals</span>
+            <span className="px-3 py-1.5 rounded-full bg-slate-100">Clinics</span>
+            <span className="px-3 py-1.5 rounded-full bg-slate-100">Labs</span>
+            <span className="px-3 py-1.5 rounded-full bg-slate-100">Universities</span>
           </div>
         </div>
-      </div>
+      </section>
 
       <PublicFooter />
     </div>
@@ -276,57 +281,56 @@ function StaticHero({
 
 function CategoryCard({ category }: { category: WebCategoryForPublic }) {
   const categoryIconMap: Record<string, React.ReactNode> = {
-    'laboratory': <Microscope className="w-7 h-7" />,
-    'imaging': <Tablet className="w-7 h-7" />,
-    'infection-control': <ShieldCheck className="w-7 h-7" />,
-    'hospital-equipments': <Tablet className="w-7 h-7" />,
-    'hospital-instruments': <Wand2 className="w-7 h-7" />,
-    'hospital-furniture': <Users className="w-7 h-7" />,
-    'hospital-linen': <Droplets className="w-7 h-7" />,
-    'ppe': <ShieldCheck className="w-7 h-7" />,
-    'others': <LayoutList className="w-7 h-7" />,
+    'laboratory': <Microscope className="w-8 h-8" />,
+    'imaging': <ScanLine className="w-8 h-8" />,
+    'infection-control': <ShieldCheck className="w-8 h-8" />,
+    'hospital-equipments': <Stethoscope className="w-8 h-8" />,
+    'hospital-instruments': <Wand2 className="w-8 h-8" />,
+    'hospital-furniture': <Users className="w-8 h-8" />,
+    'hospital-linen': <Droplets className="w-8 h-8" />,
+    'ppe': <ShieldCheck className="w-8 h-8" />,
+    'others': <LayoutList className="w-8 h-8" />,
   };
-  const icon = categoryIconMap[category.slug] || <LayoutList className="w-7 h-7" />;
+  const icon = categoryIconMap[category.slug] || <LayoutList className="w-8 h-8" />;
   const image = category.image_path;
   return (
     <Link
       to={`/products/${category.slug}`}
-      className="group relative rounded-3xl overflow-hidden bg-white/70 backdrop-blur-sm border border-white/60 shadow-lg hover:shadow-2xl transition-all duration-500"
+      className="group relative rounded-3xl overflow-hidden bg-white border border-gray-200 shadow-sm transition-[box-shadow,border-color] duration-500 hover:border-primary/60 hover:shadow-[0_0_0_1px_hsl(var(--primary)/0.5),0_0_32px_hsl(var(--primary)/0.25)]"
     >
-        <div className="relative h-64 sm:h-80 overflow-hidden">
+      <div className="relative h-64 sm:h-80 overflow-hidden">
         {image ? (
           <img
             src={image}
             alt={category.name}
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200">
-            <span className="text-5xl opacity-40">{icon}</span>
+          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary/10 via-indigo-50 to-pink-50 text-primary">
+            <div className="w-20 h-20 rounded-3xl bg-white shadow-md flex items-center justify-center">
+              {icon}
+            </div>
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-gray-900/20 to-transparent p-6 sm:p-8 flex flex-col justify-end">
-          {!image && (
-            <span className="text-4xl sm:text-5xl mb-2 opacity-80">{icon}</span>
-          )}
-          <h3 className="text-2xl sm:text-3xl font-bold text-white mb-1 group-hover:text-primary/20 transition-colors duration-300">
+        <div className="absolute inset-0 bg-gradient-to-t from-gray-900/85 via-gray-900/20 to-transparent p-6 sm:p-8 flex flex-col justify-end">
+          <h3 className="text-2xl sm:text-3xl font-bold text-white mb-1">
             {category.name}
           </h3>
           {category.description && (
-            <p className="text-sm sm:text-base text-gray-200/90 mt-1 max-w-lg line-clamp-2">
+            <p className="text-sm sm:text-base text-gray-200 mt-1 max-w-lg line-clamp-2">
               {category.description}
             </p>
           )}
-          <div className="mt-4 flex items-center gap-2 text-primary/90 font-semibold text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <div className="mt-4 flex items-center gap-2 text-white font-semibold text-sm opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
             Browse
             <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-300" />
           </div>
         </div>
-        <div className="absolute top-4 left-4 z-10 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-sm font-semibold text-gray-700 shadow-sm border border-white/60">
-          {category.variant_count != null && (
-            <span className="text-pink-600">{category.variant_count} items</span>
-          )}
-        </div>
+        {category.variant_count != null && (
+          <div className="absolute top-4 left-4 z-10 inline-flex items-center px-3 py-1.5 rounded-full bg-white/95 text-sm font-semibold text-primary shadow-sm">
+            {category.variant_count} items
+          </div>
+        )}
       </div>
     </Link>
   );

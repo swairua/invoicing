@@ -5,7 +5,7 @@ import { useCompanyConfig } from '@/hooks/useCompanyConfig';
 import { useSEO } from '@/hooks/useSEO';
 import { generateOrganizationSchema } from '@/utils/seoHelpers';
 import { usePublicStats, usePublicRecentInvoiced } from '@/hooks/usePublicSiteData';
-import { PublicHeader } from '@/components/public/PublicHeader';
+import { PublicHeader } from '@/components/PublicHeader';
 import { IntroStrip, StatsBand, HeroSection } from './HeroSection';
 import { CategoriesSection, BrandsSection } from './CategoriesSection';
 import { RecentlyInvoiced, ProductPreview } from './FeaturedSection';
