@@ -9,7 +9,7 @@ import { useWebCategories, useWebVariants, WebCategoryForPublic, WebVariantForPu
 import { useCompanyConfig } from '@/hooks/useCompanyConfig';
 import { useSEO } from '@/hooks/useSEO';
 import { generateWebPageSchema, useBreadcrumbSchema } from '@/utils/seoHelpers';
-import { PublicHeader } from '@/components/public/PublicHeader';
+import { PublicHeader } from '@/components/PublicHeader';
 import { PublicFooter } from '@/components/PublicFooter';
 import { BreadcrumbNav } from '@/components/ui/breadcrumb-nav';
 
@@ -71,7 +71,7 @@ export default function PublicProducts() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-primary/30 selection:text-primary">
-      <PublicHeader />
+      <PublicHeader currentPage="products" />
 
       <BreadcrumbNav items={[
         { label: 'Home', href: '/' },

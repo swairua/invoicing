@@ -6,7 +6,7 @@ import { HeroSlider, HeroLoader, HERO_HEIGHT_CLASS } from '@/components/HeroSlid
 import { useCompanyConfig } from '@/hooks/useCompanyConfig';
 import { useSEO } from '@/hooks/useSEO';
 import { generateOrganizationSchema } from '@/utils/seoHelpers';
-import { PublicHeader } from '@/components/public/PublicHeader';
+import { PublicHeader } from '@/components/PublicHeader';
 import { PublicFooter } from '@/components/PublicFooter';
 import { Skeleton } from '@/components/ui/skeleton';
 

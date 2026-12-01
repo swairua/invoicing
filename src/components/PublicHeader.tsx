@@ -61,6 +61,13 @@ export function PublicHeader({ currentPage }: PublicHeaderProps) {
 
   const isCurrentPage = (page: string) => currentPage === page;
 
+  const navPillClass = (active: boolean) =>
+    `transition-all duration-300 font-semibold px-5 py-2.5 rounded-xl border ${
+      active
+        ? 'bg-primary text-white border-primary shadow-[0_0_20px_rgba(139,92,246,0.35)]'
+        : 'bg-white/70 backdrop-blur-sm border-white/50 text-gray-700 hover:text-primary hover:bg-gray-50 hover:shadow-md'
+    }`;
+
   return (
     <header className="sticky top-0 z-50 border-b border-white/30 bg-white/60 backdrop-blur-md bg-gradient-to-b from-white/70 via-white/50 to-transparent shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -78,11 +85,7 @@ export function PublicHeader({ currentPage }: PublicHeaderProps) {
                   <Link
                     key={item.label}
                     to="/contact"
-                    className={`transition-all duration-300 font-semibold px-5 py-2.5 rounded-xl bg-white/70 backdrop-blur-sm border border-white/50 ${
-                      isCurrentPage('contact')
-                        ? 'bg-primary text-white shadow-[0_0_20px_rgba(139,92,246,0.35)]'
-                        : 'text-gray-700 hover:text-primary hover:bg-gray-50 hover:shadow-md'
-                    }`}
+                    className={navPillClass(isCurrentPage('contact'))}
                   >
                     {item.label}
                   </Link>
@@ -93,11 +96,7 @@ export function PublicHeader({ currentPage }: PublicHeaderProps) {
                   <Link
                     key={item.label}
                     to="/about-us"
-                    className={`transition-all duration-300 font-semibold px-5 py-2.5 rounded-xl bg-white/70 backdrop-blur-sm border border-white/50 ${
-                      isCurrentPage('about')
-                        ? 'bg-primary text-white shadow-[0_0_20px_rgba(139,92,246,0.35)]'
-                        : 'text-gray-700 hover:text-primary hover:bg-gray-50 hover:shadow-md'
-                    }`}
+                    className={navPillClass(isCurrentPage('about'))}
                   >
                     {item.label}
                   </Link>
@@ -108,11 +107,7 @@ export function PublicHeader({ currentPage }: PublicHeaderProps) {
                   <Link
                     key={item.label}
                     to="/"
-                    className={`transition-all duration-300 font-semibold px-5 py-2.5 rounded-xl bg-white/70 backdrop-blur-sm border border-white/50 ${
-                      isCurrentPage('home')
-                        ? 'bg-primary text-white shadow-[0_0_20px_rgba(139,92,246,0.35)]'
-                        : 'text-gray-700 hover:text-primary hover:bg-gray-50 hover:shadow-md'
-                    }`}
+                    className={navPillClass(isCurrentPage('home'))}
                   >
                     {item.label}
                   </Link>
@@ -122,7 +117,7 @@ export function PublicHeader({ currentPage }: PublicHeaderProps) {
                 <div key={item.label} className="relative group">
                   <a
                     href={item.href}
-                    className={`transition-all duration-300 flex items-center gap-1.5 font-semibold px-5 py-2.5 rounded-xl bg-white/70 backdrop-blur-sm border border-white/50 text-gray-700 hover:text-primary hover:bg-gray-50 hover:shadow-md`}
+                    className={`flex items-center gap-1.5 ${navPillClass(isCurrentPage('products'))}`}
                   >
                     {item.label}
                     {item.submenu && <ChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-300" />}
