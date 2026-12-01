@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { MapPin, ArrowRight, Sparkles, Wand2, Microscope, LayoutList, Play, ArrowUpRight, Tablet, Droplets, ShieldCheck, Users } from 'lucide-react';
 import { useWebCategories, WebCategoryForPublic } from '@/hooks/useWebCategories';
 import { useHeroSlides } from '@/hooks/useHeroSlides';
-import { HeroSlider, HERO_HEIGHT_CLASS } from '@/components/HeroSlider';
+import { HeroSlider, HeroLoader, HERO_HEIGHT_CLASS } from '@/components/HeroSlider';
 import { useCompanyConfig } from '@/hooks/useCompanyConfig';
 import { useSEO } from '@/hooks/useSEO';
 import { generateOrganizationSchema } from '@/utils/seoHelpers';
@@ -69,7 +69,9 @@ export default function PublicCategories() {
 
       {/* Hero Section */}
       {slidesLoading ? (
-        <Skeleton className={`w-full rounded-none ${HERO_HEIGHT_CLASS}`} />
+        <Skeleton className={`w-full rounded-none ${HERO_HEIGHT_CLASS}`}>
+          <HeroLoader />
+        </Skeleton>
       ) : slides.length === 0 ? (
         <StaticHero brand={brand} company={company} />
       ) : (

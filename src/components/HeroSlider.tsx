@@ -1,11 +1,19 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { HeroSlide } from '@/hooks/useHeroSlides';
 
 export const AUTO_ADVANCE_MS = 5000;
 export const HERO_HEIGHT_CLASS = 'h-[420px] sm:h-[500px] md:h-[600px]';
+
+export function HeroLoader() {
+  return (
+    <div className="absolute inset-0 flex items-center justify-center" role="status" aria-label="Loading hero">
+      <Loader2 className="h-10 w-10 animate-spin text-white/70" />
+    </div>
+  );
+}
 
 interface HeroSliderProps {
   slides: HeroSlide[];
@@ -73,7 +81,9 @@ export function HeroSlider({ slides }: HeroSliderProps) {
           'absolute inset-0 z-20 rounded-none transition-opacity duration-700',
           ready ? 'opacity-0 pointer-events-none' : 'opacity-100'
         )}
-      />
+      >
+        <HeroLoader />
+      </Skeleton>
 
       <div className="relative z-10 flex h-full flex-col justify-center">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
