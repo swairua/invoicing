@@ -39,6 +39,7 @@ export const useWebCategoryBySlug = (slug: string) => {
   const [variants, setVariants] = useState<WebVariantForPublic[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [resolvedSlug, setResolvedSlug] = useState<string | null>(null);
 
   useEffect(() => {
     if (!slug) {
@@ -64,13 +65,14 @@ export const useWebCategoryBySlug = (slug: string) => {
         setError(message);
       } finally {
         setLoading(false);
+        setResolvedSlug(slug);
       }
     };
 
     fetchCategoryData();
   }, [slug]);
 
-  return { category, variants, loading, error };
+  return { category, variants, loading: loading || (!!slug && resolvedSlug !== slug), error };
 };
 
 export const useWebVariants = (categoryId?: string) => {
@@ -103,6 +105,7 @@ export const useWebVariantBySlug = (slug: string) => {
   const [variant, setVariant] = useState<WebVariantForPublic | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [resolvedSlug, setResolvedSlug] = useState<string | null>(null);
 
   useEffect(() => {
     if (!slug) {
@@ -121,11 +124,12 @@ export const useWebVariantBySlug = (slug: string) => {
         setError(message);
       } finally {
         setLoading(false);
+        setResolvedSlug(slug);
       }
     };
 
     fetchVariant();
   }, [slug]);
 
-  return { variant, loading, error };
+  return { variant, loading: loading || (!!slug && resolvedSlug !== slug), error };
 };

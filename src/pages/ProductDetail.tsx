@@ -10,7 +10,7 @@ import { ImageGallery } from '@/components/ImageGallery';
 import { useToast } from '@/hooks/use-toast';
 import { useWebCategoryBySlug, useWebVariantBySlug } from '@/hooks/useWebCategories';
 import { useWebManager, VariantImage } from '@/hooks/useWebManager';
-import { MessageCircle, ArrowLeft, Check, ChevronLeft, ChevronRight } from 'lucide-react';
+import { MessageCircle, ArrowLeft, Check, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
 import { BreadcrumbNav } from '@/components/ui/breadcrumb-nav';
 import { useSEO } from '@/hooks/useSEO';
 import { generateProductSchema, useBreadcrumbSchema } from '@/utils/seoHelpers';
@@ -26,17 +26,19 @@ export default function ProductDetail() {
   const companyConfig = useCompanyConfig();
 
   // Try to fetch as category first, then as variant
-  const { category, variants } = useWebCategoryBySlug(productSlug || '');
-  const { variant } = useWebVariantBySlug(productSlug || '');
+  const { category, variants, loading: categoryLoading } = useWebCategoryBySlug(productSlug || '');
+  const { variant, loading: variantLoading } = useWebVariantBySlug(productSlug || '');
 
   const [variantImages, setVariantImages] = useState<VariantImage[]>([]);
   const [categoryVariantImages, setCategoryVariantImages] = useState<Record<string, VariantImage[]>>({});
   const [variantImageIndex, setVariantImageIndex] = useState<Record<string, number>>({});
   const [selectedVariantForImages, setSelectedVariantForImages] = useState<typeof variants[0] | null>(null);
   const [showImagesModal, setShowImagesModal] = useState(false);
+  const [categoryImagesLoaded, setCategoryImagesLoaded] = useState(false);
 
   const isCategory = !!category && variants.length > 0;
   const isVariant = !!variant && !isCategory;
+  const isLoading = categoryLoading || variantLoading || (isCategory && !categoryImagesLoaded);
 
   // Fetch variant images when variant loads
   useEffect(() => {
@@ -58,12 +60,17 @@ export default function ProductDetail() {
   };
 
   const loadCategoryVariantImages = async (categoryVariants: typeof variants) => {
-    const imagesMap: Record<string, VariantImage[]> = {};
-    for (const v of categoryVariants) {
-      const images = await fetchVariantImages(v.id);
-      imagesMap[v.id] = images;
+    setCategoryImagesLoaded(false);
+    try {
+      const imagesMap: Record<string, VariantImage[]> = {};
+      for (const v of categoryVariants) {
+        const images = await fetchVariantImages(v.id);
+        imagesMap[v.id] = images;
+      }
+      setCategoryVariantImages(imagesMap);
+    } finally {
+      setCategoryImagesLoaded(true);
     }
-    setCategoryVariantImages(imagesMap);
   };
 
   // Set SEO for product
@@ -153,6 +160,17 @@ export default function ProductDetail() {
       });
     }
   };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="flex flex-col items-center gap-4 text-gray-500">
+          <Loader2 className="h-10 w-10 animate-spin text-primary" />
+          <p className="text-sm font-medium">Loading products...</p>
+        </div>
+      </div>
+    );
+  }
 
   if (!variant && !isCategory) {
     return (
