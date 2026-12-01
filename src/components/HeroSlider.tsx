@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Skeleton } from '@/components/ui/skeleton';
 import type { HeroSlide } from '@/hooks/useHeroSlides';
 
 export const AUTO_ADVANCE_MS = 5000;
+export const HERO_HEIGHT_CLASS = 'h-[420px] sm:h-[500px] md:h-[600px]';
 
 interface HeroSliderProps {
   slides: HeroSlide[];
@@ -11,12 +13,13 @@ interface HeroSliderProps {
 
 /**
  * Rotating hero slider for the public homepage.
- * Auto-advances every 5s, pauses on hover/touch, clickable
- * dots + prev/next arrows. Admin edits the slides via Web Manager.
+ * Auto-advances every 5s, pauses on hover, arrow and indicator controls.
+ * Shows a skeleton until the first slide image has loaded.
  */
 export function HeroSlider({ slides }: HeroSliderProps) {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     if (slides.length === 0) return;
@@ -36,11 +39,14 @@ export function HeroSlider({ slides }: HeroSliderProps) {
   if (slides.length === 0) return null;
 
   const slide = slides[current];
+  const total = slides.length;
+  const pad = (n: number) => String(n).padStart(2, '0');
 
   return (
     <section
-      className="relative h-[380px] sm:h-[460px] md:h-[560px] w-full overflow-hidden bg-slate-900"
+      className={cn('relative w-full overflow-hidden bg-slate-950 text-white', HERO_HEIGHT_CLASS)}
       aria-label="Hero slider"
+      aria-roledescription="carousel"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -49,65 +55,87 @@ export function HeroSlider({ slides }: HeroSliderProps) {
           key={s.id}
           src={s.image_url || '/placeholder.svg'}
           alt={s.title || `Hero image ${i + 1}`}
+          loading={i === 0 ? 'eager' : 'lazy'}
+          onLoad={() => setReady(true)}
+          onError={() => setReady(true)}
           className={cn(
-            'absolute inset-0 h-full w-full object-cover transition-opacity duration-700',
-            i === current ? 'opacity-100' : 'opacity-0'
+            'absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-1000 ease-out',
+            i === current ? 'opacity-100 scale-105' : 'opacity-0 scale-100'
           )}
         />
       ))}
 
-      {/* Gradient overlays for text readability */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/50 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
 
-      {/* Slide text */}
-      <div className="absolute inset-0 z-10 flex flex-col justify-center px-5 sm:px-10 text-white">
-        {slide.title && (
-          <h1 className="text-3xl sm:text-5xl md:text-7xl font-bold leading-tight drop-shadow-lg">
-            {slide.title}
-          </h1>
+      <Skeleton
+        className={cn(
+          'absolute inset-0 z-20 rounded-none transition-opacity duration-700',
+          ready ? 'opacity-0 pointer-events-none' : 'opacity-100'
         )}
-        {slide.subtitle && (
-          <p className="mt-3 max-w-2xl text-base sm:text-lg md:text-xl text-white/90 drop-shadow-sm">
-            {slide.subtitle}
-          </p>
-        )}
+      />
+
+      <div className="relative z-10 flex h-full flex-col justify-center">
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
+          <div key={current} className="max-w-2xl animate-in fade-in slide-in-from-bottom-4 duration-700">
+            <p className="mb-4 inline-flex items-center gap-3 text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-white/70">
+              <span className="font-mono text-white">{pad(current + 1)}</span>
+              <span className="h-px w-8 bg-white/40" />
+              <span className="font-mono">{pad(total)}</span>
+            </p>
+            {slide.title && (
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.05] tracking-tight">
+                {slide.title}
+              </h1>
+            )}
+            {slide.subtitle && (
+              <p className="mt-5 max-w-xl text-base sm:text-lg text-white/80 leading-relaxed">
+                {slide.subtitle}
+              </p>
+            )}
+          </div>
+        </div>
       </div>
 
-      {/* Prev / Next buttons */}
-      {slides.length > 1 && (
-        <div className="absolute inset-0 z-10 flex items-center justify-between px-3 sm:px-10 pointer-events-none">
-          <button
-            onClick={() => goTo(current - 1)}
-            className="pointer-events-auto p-2 rounded-full bg-white/20 hover:bg-white/40 text-white transition"
-            aria-label="Previous slide"
-          >
-            <ArrowLeft size={20} />
-          </button>
-          <button
-            onClick={() => goTo(current + 1)}
-            className="pointer-events-auto p-2 rounded-full bg-white/20 hover:bg-white/40 text-white transition"
-            aria-label="Next slide"
-          >
-            <ArrowRight size={20} />
-          </button>
+      {total > 1 && (
+        <div className="absolute inset-x-0 bottom-6 z-10">
+          <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 sm:px-8">
+            <div className="flex items-center gap-2">
+              {slides.map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => goTo(i)}
+                  className={cn(
+                    'h-1 rounded-full transition-all duration-500',
+                    i === current ? 'w-12 bg-white' : 'w-6 bg-white/35 hover:bg-white/60'
+                  )}
+                  aria-label={`Go to slide ${i + 1}`}
+                  aria-current={i === current}
+                />
+              ))}
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => goTo(current - 1)}
+                className="grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/25"
+                aria-label="Previous slide"
+              >
+                <ArrowLeft size={18} />
+              </button>
+              <button
+                type="button"
+                onClick={() => goTo(current + 1)}
+                className="grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/25"
+                aria-label="Next slide"
+              >
+                <ArrowRight size={18} />
+              </button>
+            </div>
+          </div>
         </div>
       )}
-
-      {/* Dots */}
-      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex gap-2">
-        {slides.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => goTo(i)}
-            className={cn(
-              'h-2.5 rounded-full transition-all',
-              i === current ? 'w-8 bg-white' : 'w-2 bg-white/30 hover:bg-white/50'
-            )}
-            aria-label={`Go to slide ${i + 1}`}
-            aria-current={i === current}
-          />
-        ))}
-      </div>
     </section>
   );
 }
