@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useWebCategories, useWebVariants, WebCategoryForPublic, WebVariantForPublic } from '@/hooks/useWebCategories';
+import { useWebCatalog, WebCategoryForPublic, WebVariantForPublic } from '@/hooks/useWebCategories';
 import { useCompanyConfig } from '@/hooks/useCompanyConfig';
 import { useSEO } from '@/hooks/useSEO';
 import { generateWebPageSchema, useBreadcrumbSchema } from '@/utils/seoHelpers';
@@ -21,26 +21,37 @@ export default function PublicProducts() {
   const company = useCompanyConfig();
   const [search, setSearch] = useState('');
 
-  const { categories, loading: categoriesLoading } = useWebCategories();
-  const { variants, loading: variantsLoading } = useWebVariants();
-  const loading = categoriesLoading || variantsLoading;
-
-  useSEO(
-    {
-      title: `${company.name} Products`,
-      description:
-        'Browse our laboratory and imaging products. Laboratory: hematology, chemistry, microbiology and immunology. Imaging: CT Scan, X-Ray and ultrasound.',
-      keywords:
-        'laboratory equipment, imaging equipment, CT scanner, X-ray, ultrasound, diagnostics, medical supplies',
-      url: '/products',
-      image: company.logo_url,
-    },
-    generateWebPageSchema({
-      title: `Products - ${company.name}`,
-      description: 'Laboratory and imaging products grouped by department',
-      url: '/products',
-    }, company)
+  const { categories, variants, loading, error } = useWebCatalog();
+  const activeCategoryIds = useMemo(() => new Set(categories.map((category) => String(category.id))), [categories]);
+  const catalogVariants = useMemo(
+    () => variants.filter((variant) => activeCategoryIds.has(String(variant.category_id))),
+    [variants, activeCategoryIds]
   );
+  const catalogCategoryIds = useMemo(
+    () => new Set(catalogVariants.map((variant) => String(variant.category_id))),
+    [catalogVariants]
+  );
+  const catalogCategories = useMemo(
+    () => categories.filter((category) => catalogCategoryIds.has(String(category.id))),
+    [categories, catalogCategoryIds]
+  );
+
+  const metadata = useMemo(() => ({
+    title: `${company.name} Products`,
+    description:
+      'Browse our laboratory and imaging products. Laboratory: hematology, chemistry, microbiology and immunology. Imaging: CT Scan, X-Ray and ultrasound.',
+    keywords:
+      'laboratory equipment, imaging equipment, CT scanner, X-ray, ultrasound, diagnostics, medical supplies',
+    url: '/products',
+    image: company.logo_url,
+  }), [company.name, company.logo_url]);
+  const pageSchema = useMemo(() => generateWebPageSchema({
+    title: `Products - ${company.name}`,
+    description: 'Laboratory and imaging products grouped by department',
+    url: '/products',
+  }, company), [company]);
+
+  useSEO(metadata, pageSchema);
 
   useBreadcrumbSchema([
     { name: 'Home', url: '/' },
@@ -48,15 +59,15 @@ export default function PublicProducts() {
   ], company);
 
   const filteredVariants = useMemo(() => {
-    if (!search) return variants;
-    const needle = search.toLowerCase().trim();
-    return variants.filter(
+    const needle = search.trim().toLowerCase();
+    if (!needle) return catalogVariants;
+    return catalogVariants.filter(
       (v) =>
         v.name.toLowerCase().includes(needle) ||
         v.sku?.toLowerCase().includes(needle) ||
         v.description?.toLowerCase().includes(needle)
     );
-  }, [variants, search]);
+  }, [catalogVariants, search]);
 
   const filteredByCategory = useMemo(() => {
     const map = new Map<string, WebVariantForPublic[]>();
@@ -74,7 +85,6 @@ export default function PublicProducts() {
       <PublicHeader currentPage="products" />
 
       <BreadcrumbNav items={[
-        { label: 'Home', href: '/' },
         { label: 'Products', href: '/products' },
       ]} />
 
@@ -94,7 +104,7 @@ export default function PublicProducts() {
             </p>
             <Badge className="mt-3 inline-flex items-center gap-2 rounded-full bg-white/80 backdrop-blur-sm border border-white/60 px-4 py-2 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-primary" />
-              {categories.length} departments · {variants.length} items
+              {loading ? 'Loading catalog…' : error ? 'Catalog unavailable' : `${catalogCategories.length} departments · ${catalogVariants.length} items`}
             </Badge>
           </div>
         </div>
@@ -103,7 +113,7 @@ export default function PublicProducts() {
       {/* Search */}
       <section className="py-4 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative max-w-lg mx-auto">
+          <div className="relative max-w-2xl mx-auto">
             <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
             <Input
               placeholder="Search products..."
@@ -124,12 +134,15 @@ export default function PublicProducts() {
                 <Skeleton key={i} className="h-80 rounded-3xl" />
               ))}
             </div>
+          ) : error ? (
+            <div role="alert" className="text-center py-16 rounded-3xl bg-white border border-red-100 shadow-sm px-6">
+              <p className="text-lg text-gray-900 font-semibold mb-2">Products are temporarily unavailable</p>
+              <p className="text-sm text-gray-500">Please try again in a little while.</p>
+            </div>
           ) : (
             <div className="space-y-8">
-              {categories
-                .filter((cat: WebCategoryForPublic) =>
-                  filteredByCategory.get(String(cat.id))?.length
-                )
+              {catalogCategories
+                .filter((category) => filteredByCategory.get(String(category.id))?.length)
                 .map((cat: WebCategoryForPublic) => {
                   const items = filteredByCategory.get(String(cat.id)) || [];
                   return (
@@ -163,16 +176,16 @@ export default function PublicProducts() {
                   );
                 })}
 
-              {filteredVariants.length === 0 && !loading && (
+              {(search.trim() ? filteredVariants.length === 0 : catalogVariants.length === 0) && !loading && (
                 <div className="text-center py-20 rounded-3xl bg-white/50 backdrop-blur-sm border border-white/60 shadow-sm p-12">
                   <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4 text-gray-400">
                     <Search size={32} />
                   </div>
                   <p className="text-lg text-gray-600 font-medium mb-2">
-                    No products match your search
+                    {search.trim() ? 'No products match your search' : 'No products available'}
                   </p>
                   <p className="text-sm text-gray-500 max-w-sm mx-auto">
-                    Try adjusting your keywords.
+                    {search.trim() ? 'Try adjusting your keywords.' : 'Please check back soon.'}
                   </p>
                 </div>
               )}
@@ -204,12 +217,12 @@ function ProductItem({ variant }: { variant: WebVariantForPublic }) {
       to={`/products/${variant.slug}`}
       className="group flex flex-col justify-between rounded-2xl border border-gray-200 p-4 bg-white shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-primary/60 hover:shadow-[0_0_0_1px_hsl(var(--primary)/0.5),0_0_28px_hsl(var(--primary)/0.25)] focus-visible:outline-none focus-visible:border-primary/60 focus-visible:shadow-[0_0_0_1px_hsl(var(--primary)/0.5),0_0_28px_hsl(var(--primary)/0.25)]"
     >
-      <div className="h-24 flex items-center justify-center bg-gray-50 rounded-2xl mb-3 overflow-hidden">
-        {variant.image_path ? (
+      <div className="h-44 sm:h-52 flex items-center justify-center bg-gray-50 rounded-2xl mb-3 overflow-hidden">
+        {variant.gallery_image_path || variant.image_path ? (
           <img
-            src={variant.image_path}
+            src={variant.gallery_image_path || variant.image_path}
             alt={variant.name}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center text-gray-300">

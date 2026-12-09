@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  getActiveCatalog,
   getActiveCategories,
   getCategoryBySlugWithVariants,
   getActiveVariants,
@@ -7,6 +8,27 @@ import {
   WebCategoryForPublic,
   WebVariantForPublic,
 } from '@/services/webManagerService';
+
+export const useWebCatalog = () => {
+  const [categories, setCategories] = useState<WebCategoryForPublic[]>([]);
+  const [variants, setVariants] = useState<WebVariantForPublic[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    getActiveCatalog()
+      .then((catalog) => {
+        setCategories(catalog.categories);
+        setVariants(catalog.variants);
+      })
+      .catch((err) => {
+        setError(err instanceof Error ? err.message : 'Failed to load products');
+      })
+      .finally(() => setLoading(false));
+  }, []);
+
+  return { categories, variants, loading, error };
+};
 
 export const useWebCategories = () => {
   const [categories, setCategories] = useState<WebCategoryForPublic[]>([]);
