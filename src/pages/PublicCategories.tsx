@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { MapPin, ArrowRight, Sparkles, Wand2, Microscope, LayoutList, Play, ArrowUpRight, ScanLine, Stethoscope, Droplets, ShieldCheck, Users } from 'lucide-react';
+import { MapPin, ArrowRight, Sparkles, Wand2, Microscope, LayoutList, Play, ArrowUpRight, ScanLine, Stethoscope, Droplets, ShieldCheck, Users, FlaskConical, Truck } from 'lucide-react';
 import { useWebCategories } from '@/hooks/useWebCategories';
 import type { WebCategoryForPublic } from '@/services/webManagerService';
 import { useHeroSlides } from '@/hooks/useHeroSlides';
@@ -24,8 +24,8 @@ export default function PublicCategories() {
     {
       title: `${brand} | Laboratory & Imaging Equipment`,
       description:
-        'Diagnostic laboratory and imaging equipment for East African healthcare.',
-      keywords: 'laboratory equipment, imaging equipment, CT scanner, X-ray, ultrasound, diagnostics',
+        'Diagnostic laboratory and imaging equipment for healthcare providers across East Africa.',
+      keywords: 'laboratory equipment, imaging equipment, CT scanner, X-ray, ultrasound, diagnostics, Kenya, East Africa',
       url: '/',
       image: company.logo_url,
     },
@@ -34,43 +34,44 @@ export default function PublicCategories() {
 
   const featureCards = [
     {
-      icon: <Sparkles className="w-6 h-6" />,
+      icon: <FlaskConical className="w-6 h-6" />,
       title: 'Laboratory Supplies',
-      desc: 'Reagents, consumables and diagnostics for modern labs.',
-      color: 'bg-blue-50 text-blue-600',
+      desc: 'Reagents, consumables, and diagnostics for modern laboratories.',
+      color: 'bg-teal-50 text-teal-700 border-teal-100',
       to: '/products',
     },
     {
-      icon: <LayoutList className="w-6 h-6" />,
+      icon: <ScanLine className="w-6 h-6" />,
       title: 'Imaging Equipment',
-      desc: 'CT Scan, X-Ray, ultrasound and diagnostic imaging.',
-      color: 'bg-purple-50 text-purple-600',
+      desc: 'CT, X-ray, ultrasound, and diagnostic imaging solutions.',
+      color: 'bg-sky-50 text-sky-700 border-sky-100',
       to: '/products',
     },
     {
       icon: <Microscope className="w-6 h-6" />,
       title: 'Research Grade',
-      desc: 'Precision instruments for research and academia.',
-      color: 'bg-green-50 text-green-600',
+      desc: 'Precision instruments for research and academic institutions.',
+      color: 'bg-emerald-50 text-emerald-700 border-emerald-100',
       to: '/products',
     },
     {
-      icon: <Wand2 className="w-6 h-6" />,
-      title: 'Fast Delivery',
-      desc: 'Reliable logistics across East Africa.',
-      color: 'bg-orange-50 text-orange-600',
+      icon: <Truck className="w-6 h-6" />,
+      title: 'Reliable Delivery',
+      desc: 'Responsive support and logistics across East Africa.',
+      color: 'bg-amber-50 text-amber-700 border-amber-100',
       to: '/contact',
     },
   ];
 
   const stats = [
-    { value: '30+', label: 'Years of Service' },
-    { value: '500+', label: 'Healthcare Partners' },
-    { value: '15000+', label: 'Products in Stock' },
+    { value: '30+', label: 'Years of experience' },
+    { value: '500+', label: 'Clients served' },
+    { value: '15,000+', label: 'Products available' },
+    { value: '10+', label: 'Countries reached' },
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-primary/30 selection:text-primary">
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans">
       <PublicHeader currentPage="home" />
 
       {slidesLoading ? (
@@ -83,63 +84,68 @@ export default function PublicCategories() {
         <HeroSlider slides={slides} />
       )}
 
-      <section className="py-10 sm:py-14">
+      {/* Feature Strip */}
+      <section className="py-14 sm:py-16 bg-white border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {featureCards.map((card) => (
               <Link
                 key={card.title}
                 to={card.to}
-                className="group rounded-2xl p-6 bg-white border border-gray-200 shadow-sm transition-[box-shadow,border-color] duration-300 hover:border-primary/60 hover:shadow-[0_0_0_1px_hsl(var(--primary)/0.5),0_0_28px_hsl(var(--primary)/0.25)]"
+                className="group rounded-2xl p-6 bg-white border border-slate-200 hover:border-primary/30 hover:shadow-lg transition-all duration-300"
               >
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 ${card.color}`}>
+                <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 border ${card.color}`}>
                   {card.icon}
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-primary transition-colors duration-300">
+                <h3 className="text-lg font-semibold text-slate-900 mb-2 group-hover:text-primary transition-colors">
                   {card.title}
                 </h3>
-                <p className="text-sm text-gray-600 leading-relaxed">
+                <p className="text-sm text-slate-600 leading-relaxed mb-4">
                   {card.desc}
                 </p>
+                <span className="inline-flex items-center gap-2 text-sm font-medium text-primary">
+                  Learn more
+                  <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform duration-200" />
+                </span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="pb-12 sm:pb-16">
+      {/* Category cards - Laboratory & Imaging */}
+      <section className="py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-10 sm:mb-12">
             <div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-2">
-                Explore Our{' '}
-                <span className="bg-gradient-to-r from-primary via-indigo-600 to-pink-500 bg-clip-text text-transparent">
-                  Departments
-                </span>
+              <p className="text-sm font-semibold tracking-wide uppercase text-primary mb-2">Our departments</p>
+              <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3">
+                Explore our departments
               </h2>
-              <p className="text-base sm:text-lg text-gray-600 max-w-xl">
-                Laboratory and imaging products grouped under your departments.
+              <p className="text-base sm:text-lg text-slate-600 max-w-2xl">
+                Find laboratory and imaging products organized by department.
               </p>
             </div>
             <Link
               to="/products"
-              className="inline-flex items-center gap-2 self-start sm:self-auto rounded-xl px-5 py-3 bg-primary text-white font-semibold shadow-sm hover:shadow-[0_0_20px_hsl(var(--primary)/0.35)] transition-all duration-300"
+              className="inline-flex items-center gap-2 self-start rounded-lg px-5 py-3 bg-primary text-white font-medium shadow-sm hover:bg-primary-hover transition-colors duration-200"
             >
-              View All Departments
+              View all products
               <ArrowUpRight size={18} />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {loading ? (
               <>
-                <Skeleton className="h-64 sm:h-80 w-full rounded-3xl" />
-                <Skeleton className="h-64 sm:h-80 w-full rounded-3xl" />
+                <Skeleton className="h-80 w-full rounded-2xl" />
+                <Skeleton className="h-80 w-full rounded-2xl" />
               </>
             ) : categories.length === 0 ? (
-              <div className="md:col-span-2 rounded-3xl p-16 text-center bg-white border border-gray-200 shadow-sm">
-                <MapPin className="w-12 h-12 mx-auto mb-4 opacity-30 text-gray-400" />
-                <p className="text-gray-500">No active departments yet.</p>
+              <div className="col-span-2 rounded-2xl p-16 text-center bg-white border border-slate-200">
+                <MapPin className="w-12 h-12 mx-auto mb-4 text-slate-300" />
+                <p className="text-slate-700 font-medium">No departments available yet.</p>
+                <p className="text-slate-500 text-sm mt-1">Please check back soon or contact us for product information.</p>
               </div>
             ) : (
               categories.map((category: WebCategoryForPublic) => (
@@ -150,30 +156,40 @@ export default function PublicCategories() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-16 bg-white border-t border-gray-200">
+      {/* Trust / stats */}
+      <section className="py-16 sm:py-20 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight mb-3">
-              Trusted Across East Africa
+          <div className="max-w-3xl mx-auto text-center mb-12">
+            <div className="inline-flex items-center gap-2 rounded-full px-4 py-2 bg-primary-light text-primary text-sm font-medium mb-4">
+              <ShieldCheck className="w-4 h-4" />
+              Trusted healthcare partner
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+              Trusted across East Africa
             </h2>
-            <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-              Supplying laboratory reagents, instrumentation and diagnostic equipment
-              to hospitals, universities, research and industrial clients.
+            <p className="text-slate-600 text-lg">
+              Supplying laboratory reagents, instrumentation, and diagnostic equipment
+              to hospitals, clinics, universities, and research institutions.
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
             {stats.map((stat) => (
-              <div key={stat.label} className="rounded-2xl bg-slate-50 border border-gray-200 p-6 text-center">
-                <div className="text-4xl font-extrabold text-primary mb-1">{stat.value}</div>
-                <p className="text-sm font-medium text-gray-600">{stat.label}</p>
+              <div key={stat.label} className="text-center rounded-2xl bg-slate-50 border border-slate-200 p-6">
+                <div className="text-3xl sm:text-4xl font-bold text-primary mb-2">{stat.value}</div>
+                <div className="text-sm text-slate-600 font-medium">{stat.label}</div>
               </div>
             ))}
           </div>
-          <div className="mt-8 flex flex-wrap justify-center gap-2 text-gray-500 text-xs font-semibold uppercase tracking-widest">
-            <span className="px-3 py-1.5 rounded-full bg-slate-100">Hospitals</span>
-            <span className="px-3 py-1.5 rounded-full bg-slate-100">Clinics</span>
-            <span className="px-3 py-1.5 rounded-full bg-slate-100">Labs</span>
-            <span className="px-3 py-1.5 rounded-full bg-slate-100">Universities</span>
+          <div className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-500">
+            <span>Hospitals</span>
+            <span className="text-slate-300">•</span>
+            <span>Clinics</span>
+            <span className="text-slate-300">•</span>
+            <span>Laboratories</span>
+            <span className="text-slate-300">•</span>
+            <span>Universities</span>
+            <span className="text-slate-300">•</span>
+            <span>Research institutions</span>
           </div>
         </div>
       </section>
@@ -191,87 +207,35 @@ function StaticHero({
   company: ReturnType<typeof useCompanyConfig>;
 }) {
   return (
-    <section className="relative pt-20 sm:pt-24 pb-16 sm:pb-24 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/40 via-purple-500/20 to-transparent -z-10" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-2 gap-12 sm:gap-16 items-center">
-          <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-xl px-4 py-2 bg-white/80 backdrop-blur-sm border border-white/60 text-primary font-bold text-sm shadow-sm">
-              <Sparkles size={16} /> New Collection 2026
-            </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight leading-tight">
-              <span className="block">Advanced {brand}</span>{' '}
-              <span className="block bg-gradient-to-r from-primary via-indigo-600 to-pink-500 bg-clip-text text-transparent">
-                Laboratory & Imaging
-              </span>
-            </h1>
-            <p className="text-lg sm:text-xl text-gray-600 max-w-lg leading-relaxed">
-              {company.description ||
-                'Trusted diagnostic equipment across East Africa. Choose a department below to explore its complete range.'}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <Link
-                to="/products"
-                className="group relative px-8 py-4 rounded-2xl bg-gradient-to-r from-primary via-indigo-600 to-purple-600 text-white font-bold text-lg shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all duration-300 overflow-hidden"
-              >
-                <span className="relative z-10">Browse Departments</span>
-                <div className="absolute inset-0 bg-white/20 group-hover:bg-white/30 transition-all duration-300" />
-              </Link>
-              <Link
-                to="/about-us"
-                className="group px-8 py-4 rounded-2xl bg-white/90 backdrop-blur-sm border border-white/70 text-primary font-bold text-lg shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all duration-300 hover:bg-white"
-              >
-                Learn More
-              </Link>
-            </div>
-          </div>
-          <div className="flex justify-center">
-            <div className="relative rounded-[2rem] p-[8px] bg-gradient-to-r from-blue-500 to-purple-500 shadow-2xl">
-              <div className="relative rounded-[1.8rem] bg-white/90 backdrop-blur-md p-8 sm:p-12 shadow-inner overflow-hidden">
-                <div className="grid grid-cols-2 gap-6">
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-3 p-4 rounded-2xl bg-gray-50 border border-gray-100">
-                      <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600">
-                        <Microscope size={20} />
-                      </div>
-                      <div>
-                        <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold">Laboratory</p>
-                        <p className="text-lg font-bold text-gray-900">Reagents & Consumables</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3 p-4 rounded-2xl bg-purple-50 border border-purple-100">
-                      <div className="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center text-purple-600">
-                        <LayoutList size={20} />
-                      </div>
-                      <div>
-                        <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold">Imaging</p>
-                        <p className="text-lg font-bold text-gray-900">CT • X-Ray • Ultrasound</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-3 p-4 rounded-2xl bg-green-50 border border-green-100">
-                      <div className="w-10 h-10 rounded-xl bg-green-100 flex items-center justify-center text-green-600">
-                        <Wand2 size={20} />
-                      </div>
-                      <div>
-                        <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold">Research</p>
-                        <p className="text-lg font-bold text-gray-900">Instruments</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3 p-4 rounded-2xl bg-orange-50 border border-orange-100">
-                      <div className="w-10 h-10 rounded-xl bg-orange-100 flex items-center justify-center text-orange-600">
-                        <Play size={20} />
-                      </div>
-                      <div>
-                        <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold">Delivery</p>
-                        <p className="text-lg font-bold text-gray-900">East Africa Wide</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+    <section className="relative overflow-hidden bg-slate-900 text-white">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(20,184,166,0.25),_transparent_50%),radial-gradient(ellipse_at_bottom_right,_rgba(14,116,144,0.25),_transparent_50%)]" />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+        <div className="max-w-3xl">
+          <p className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium text-teal-100 mb-6">
+            Laboratory &amp; imaging solutions
+          </p>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight mb-6">
+            Reliable diagnostic equipment for{' '}
+            <span className="text-teal-300">better care</span>
+          </h1>
+          <p className="text-lg sm:text-xl text-slate-200 max-w-2xl leading-relaxed mb-8">
+            {company.description ||
+              `${brand} supplies laboratory reagents, instrumentation, and diagnostic imaging equipment to healthcare providers across East Africa.`}
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Link
+              to="/products"
+              className="inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3.5 bg-primary text-white font-semibold hover:bg-primary-hover transition-colors shadow-sm"
+            >
+              Browse products
+              <ArrowRight size={18} />
+            </Link>
+            <Link
+              to="/contact"
+              className="inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3.5 bg-white/10 text-white font-semibold border border-white/25 hover:bg-white/15 transition-colors"
+            >
+              Talk to our team
+            </Link>
           </div>
         </div>
       </div>
@@ -293,6 +257,7 @@ function CategoryCard({ category }: { category: WebCategoryForPublic }) {
   };
   const icon = categoryIconMap[category.slug] || <LayoutList className="w-8 h-8" />;
   const image = category.image_path;
+  const productCount = (category as any).variant_count ?? 0;
   return (
     <Link
       to={`/products/${category.slug}`}
@@ -331,6 +296,15 @@ function CategoryCard({ category }: { category: WebCategoryForPublic }) {
             {category.variant_count} items
           </div>
         )}
+      </div>
+      <div className="flex items-center justify-between gap-4 px-6 py-4">
+        <span className="text-sm text-slate-600">
+          Browse {productCount} {productCount === 1 ? 'product' : 'products'}
+        </span>
+        <span className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
+          View department
+          <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-200" />
+        </span>
       </div>
     </Link>
   );

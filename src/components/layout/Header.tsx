@@ -78,7 +78,7 @@ export function Header({ onMenuToggle, isMobileMenuOpen }: HeaderProps) {
         <Button
           variant="ghost"
           size="icon"
-          className="md:hidden h-11 w-11 text-maroon hover:text-neutral-700"
+          className="md:hidden h-11 w-11 text-slate-700 hover:text-primary"
           onClick={onMenuToggle}
           aria-label="Toggle menu"
         >
@@ -107,12 +107,9 @@ export function Header({ onMenuToggle, isMobileMenuOpen }: HeaderProps) {
               {/* Company Switcher */}
               <CompanySwitcher />
 
-              {/* Notifications - Hidden on very small screens */}
-              <Button variant="ghost" size="icon" className="relative hidden sm:flex h-9 w-9 sm:h-10 sm:w-10">
+              {/* Notifications */}
+              <Button variant="ghost" size="icon" className="relative hidden sm:flex h-9 w-9 sm:h-10 sm:w-10" aria-label="Notifications">
                 <Bell className="h-4 w-4 sm:h-5 sm:w-5" />
-                <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-destructive text-xs text-destructive-foreground flex items-center justify-center">
-                  3
-                </span>
               </Button>
 
               {/* User Menu */}

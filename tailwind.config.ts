@@ -35,12 +35,18 @@ export default {
 					foreground: 'hsl(var(--secondary-foreground))',
 					hover: 'hsl(var(--secondary-hover))'
 				},
-				// Brand palette - taken from the Diag Solutions logo (teal #00eedd)
+				// Brand palette (teal). "maroon" key kept as alias for existing class usage.
+				brand: {
+					DEFAULT: '#00c9bc',
+					light: '#d9faf7',
+					dark: '#0ea89d',
+					foreground: '#ffffff',
+				},
 				maroon: {
-					DEFAULT: '#00eedd',
-					light: '#c8f9f5',
-					dark: '#14b8ac',
-					foreground: '#0033aa',
+					DEFAULT: '#00c9bc',
+					light: '#d9faf7',
+					dark: '#0ea89d',
+					foreground: '#ffffff',
 				},
 				// Grey/neutral palette
 				neutral: {

@@ -150,7 +150,7 @@ export default function PublicProducts() {
                       <div className="flex items-center justify-between mb-4">
                         <div>
                           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 flex items-center gap-3">
-                            <span className="h-8 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+                            {cat.icon && cat.icon !== '?' ? <span className="text-3xl">{cat.icon}</span> : null}
                             {cat.name}
                           </h2>
                           {cat.description && (

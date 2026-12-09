@@ -21,13 +21,13 @@ export default function PublicSite() {
 
   useSEO(
     {
-      title: `${company.name || 'Haemonetics East Africa Limited'} | Medical, Laboratory & Diagnostic Supplies in Kenya`,
+      title: `${company.name || 'Diag Solutions Ltd'} | Laboratory & Imaging Equipment`,
       description:
         company.description ||
-        'Haemonetics East Africa Limited supplies laboratory reagents, instrumentation and diagnostic equipment to hospitals, universities, research and industrial clients across East Africa.',
+        'Diagnostic laboratory and imaging equipment for hospitals, clinics, universities, and research institutions across East Africa.',
       keywords:
-        'medical supplies, laboratory equipment, reagents, diagnostics, Kenya, East Africa, Haemonetics',
-      url: '/',
+        'medical supplies, laboratory equipment, imaging equipment, diagnostics, Kenya, East Africa',
+      url: '/home',
       image: company.logo_url,
     },
     generateOrganizationSchema(company)
@@ -70,39 +70,33 @@ export default function PublicSite() {
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             <div className="flex flex-col items-center gap-3">
-              <Phone className="h-6 w-6 text-maroon" />
+              <Phone className="h-6 w-6 text-primary" />
               <div>
                 <p className="font-semibold text-white">Phone</p>
-                <p className="text-slate-300">{company.phone || '+254 207 863 782'}</p>
+                <p className="text-slate-300">{company.phone || 'Contact us for details'}</p>
               </div>
             </div>
             <div className="flex flex-col items-center gap-3">
-              <Mail className="h-6 w-6 text-maroon" />
+              <Mail className="h-6 w-6 text-primary" />
               <div>
                 <p className="font-semibold text-white">Email</p>
-                <p className="text-slate-300">{company.email || 'sales@heal.co.ke'}</p>
+                <p className="text-slate-300">{company.email || 'Not configured'}</p>
               </div>
             </div>
             <div className="flex flex-col items-center gap-3">
-              <MapPin className="h-6 w-6 text-maroon" />
+              <MapPin className="h-6 w-6 text-primary" />
               <div>
                 <p className="font-semibold text-white">Address</p>
                 <p className="text-slate-300">
-                  {company.address || 'Naivasha Road, Kamrose Plaza, 1st Flr, Rm 14'}
-                  {company.city && `, ${company.city}`}
-                  {company.country && ` (${company.country})`}
+                  {[company.address, company.city, company.country].filter(Boolean).join(', ') || 'Not configured'}
                 </p>
               </div>
             </div>
           </div>
 
           <div className="mt-10 text-center">
-            <Button
-              asChild
-              size="lg"
-              className="bg-maroon hover:bg-maroon/dark text-white"
-            >
-              <a href={`mailto:${company.email || 'sales@heal.co.ke'}`}>Request a quote</a>
+            <Button asChild size="lg" className="bg-primary hover:bg-primary-hover text-white">
+              <Link to="/contact">Request a quote</Link>
             </Button>
           </div>
         </div>

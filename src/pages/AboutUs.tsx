@@ -22,7 +22,7 @@ const values = [
   {
     title: 'Customer Focus',
     description: 'Prioritizing the needs and satisfaction of healthcare providers and patients. We offer responsive support and provide customized solutions tailored to specific client requirements.',
-    path: 'M17 20h5v-2a3 3 0 00-5.856-1.487M15 10a3 3 0 11-6 0 3 3 0 016 0zM5 20h10a2 2 0 002-2v-2a3 3 0 00-3-3H5a3 3 0 00-3 3v2a2 2 0 002 2z',
+    path: 'M17 20h5v-2a3 3 0 00-5.856-1.487M15 10a3 3 0 11-6 0 3 3 0 016 0zM5 20h10a2 2 0 002-2v-2a3 3 0 00-3-3H5a3 3 0 002 2z',
   },
   {
     title: 'Innovation & Sustainability',
@@ -162,18 +162,18 @@ export default function AboutUs() {
         </div>
       </section>
 
-      <section className="pb-12 sm:pb-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-white border border-gray-200 shadow-sm p-8 sm:p-10 text-center">
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">Ready to Partner With Us?</h2>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-white font-semibold rounded-xl px-8">
-                <Link to="/contact">Get in Touch</Link>
+      <section className="bg-gradient-to-r from-slate-900 to-teal-900 text-white py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Partner With Us?</h2>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link to="/contact">
+              <Button size="lg" className="bg-white text-primary hover:bg-gray-100 font-semibold">
+                Get in Touch
               </Button>
-              <Button asChild size="lg" variant="outline" className="rounded-xl px-8 font-semibold border-gray-200 hover:bg-primary hover:text-white">
-                <Link to="/products">Browse Products</Link>
-              </Button>
-            </div>
+            </Link>
+            <Button asChild size="lg" variant="outline" className="rounded-xl px-8 font-semibold border-gray-200 hover:bg-primary hover:text-white">
+              <Link to="/products">Browse Products</Link>
+            </Button>
           </div>
         </div>
       </section>

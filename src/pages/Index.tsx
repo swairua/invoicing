@@ -65,6 +65,10 @@ const Index = () => {
   const { currentCompany } = useCurrentCompany();
   const { data: quotations } = useQuotations(currentCompany?.id);
   const [showAuthPerformance, setShowAuthPerformance] = useState(false);
+  const showDevTools =
+    typeof window !== 'undefined' &&
+    (new URLSearchParams(window.location.search).has('debug') ||
+      localStorage.getItem('debug_tools') === 'true');
 
   const handleTestPDF = () => {
     try {
@@ -161,30 +165,32 @@ const Index = () => {
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold text-foreground">Dashboard</h1>
             <p className="text-sm sm:text-base text-muted-foreground">
-              Welcome back! Here's what's happening with your business today.
+              Welcome back. Here’s an overview of your business activity.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2 w-full sm:w-auto">
-            <Button
-              onClick={handleTestPDF}
-              variant="outline"
-              className="border-primary text-primary hover:bg-primary hover:text-primary-foreground flex-1 sm:flex-none min-w-[120px] text-sm sm:text-base"
-            >
-              <FileText className="h-4 w-4 mr-2" />
-              <span className="hidden sm:inline">{quotations?.length ? 'Download Sample PDF' : 'Test PDF Generation'}</span>
-              <span className="sm:hidden">PDF</span>
-            </Button>
+          {showDevTools && (
+            <div className="flex flex-wrap gap-2 w-full sm:w-auto">
+              <Button
+                onClick={handleTestPDF}
+                variant="outline"
+                size="sm"
+                className="flex-1 sm:flex-none"
+              >
+                <FileText className="h-4 w-4 mr-2" />
+                {quotations?.length ? 'Sample PDF' : 'Test PDF'}
+              </Button>
 
-            <Button
-              variant="outline"
-              onClick={() => setShowAuthPerformance(!showAuthPerformance)}
-              className="border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white flex-1 sm:flex-none min-w-[120px] text-sm sm:text-base"
-            >
-              <BarChart3 className="h-4 w-4 mr-2" />
-              <span className="hidden sm:inline">{showAuthPerformance ? 'Hide' : 'Show'} Performance</span>
-              <span className="sm:hidden">{showAuthPerformance ? 'Hide' : 'Show'}</span>
-            </Button>
-          </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setShowAuthPerformance(!showAuthPerformance)}
+                className="flex-1 sm:flex-none"
+              >
+                <BarChart3 className="h-4 w-4 mr-2" />
+                {showAuthPerformance ? 'Hide' : 'Show'} Performance
+              </Button>
+            </div>
+          )}
         </div>
 
         {/* Dashboard Stats */}

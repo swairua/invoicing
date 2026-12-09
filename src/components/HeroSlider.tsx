@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { HeroSlide } from '@/hooks/useHeroSlides';
@@ -57,6 +58,8 @@ export function HeroSlider({ slides }: HeroSliderProps) {
       aria-roledescription="carousel"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
     >
       {slides.map((s, i) => (
         <img
@@ -103,6 +106,20 @@ export function HeroSlider({ slides }: HeroSliderProps) {
                 {slide.subtitle}
               </p>
             )}
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                to="/products"
+                className="inline-flex items-center justify-center rounded-lg px-5 py-3 bg-primary text-white font-semibold hover:bg-primary-hover transition-colors shadow-sm"
+              >
+                Browse products
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center rounded-lg px-5 py-3 bg-white/10 text-white font-semibold border border-white/30 hover:bg-white/20 transition-colors backdrop-blur-sm"
+              >
+                Contact us
+              </Link>
+            </div>
           </div>
         </div>
       </div>
